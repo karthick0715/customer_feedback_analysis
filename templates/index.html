@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Feedback Analysis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Customer Feedback Analysis</h1>
+      <p>Analyze customer feedback using AI-powered sentiment analysis.</p>
+    </header>
+
+    <section class="card">
+      <form id="feedback-form" data-url="{{ url_for('analyze') }}" novalidate>
+        <label for="feedback">Customer feedback</label>
+        <textarea id="feedback" rows="7" placeholder="Enter your customer feedback here..."
+                  aria-describedby="error"></textarea>
+
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <div class="actions">
+          <button id="analyze" type="submit" class="btn btn-primary">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="analyze-label">Analyze Sentiment</span>
+          </button>
+          <button id="clear" type="button" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+
+      <div aria-live="polite">
+        <div id="result" class="result" hidden>
+          <span id="result-icon" class="result-icon" aria-hidden="true"></span>
+          <div>
+            <p class="result-caption">Predicted sentiment</p>
+            <p id="result-label" class="result-label"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
